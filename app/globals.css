@@ -1,26 +1,128 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
+  /* Core Surfaces */
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --muted: #f8fafc;
+  --muted-foreground: #64748b;
+  --border: #e2e8f0;
+  --ring: #4f46e5;
+
+  /* Brand Primary */
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-foreground: #ffffff;
+
+  /* Brand Accent */
+  --accent: #eef2ff;
+  --accent-foreground: #3730a3;
+
+  /* Dark / Contrast Surface */
+  --surface-inverse: #0f172a;
+  --surface-inverse-foreground: #ffffff;
+  --surface-inverse-muted: #94a3b8;
+
+  /* Semantic Status Tokens */
+  --info: #2563eb;
+  --info-surface: #eff6ff;
+  --success: #059669;
+  --success-surface: #ecfdf5;
+  --warning: #d97706;
+  --warning-surface: #fffbeb;
+  --danger: #dc2626;
+  --danger-surface: #fef2f2;
+
+  /* Elevation */
+  --shadow-card: 0 1px 3px 0 rgb(15 23 42 / 0.06), 0 1px 2px -1px rgb(15 23 42 / 0.04);
+  --shadow-card-hover: 0 12px 24px -8px rgb(15 23 42 / 0.1);
+}
+
+.dark {
+  /* Core Surfaces */
+  --background: #020617;
+  --foreground: #f8fafc;
+  --card: #0f172a;
+  --card-foreground: #f8fafc;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --border: #1e293b;
+  --ring: #818cf8;
+
+  /* Brand Primary */
+  --primary: #6366f1;
+  --primary-hover: #818cf8;
+  --primary-foreground: #ffffff;
+
+  /* Brand Accent */
+  --accent: #1e1b4b;
+  --accent-foreground: #c7d2fe;
+
+  /* Contrast Surface (keeps CTA banners elevated in dark mode) */
+  --surface-inverse: #1e293b;
+  --surface-inverse-foreground: #f8fafc;
+  --surface-inverse-muted: #94a3b8;
+
+  /* Semantic Status Tokens */
+  --info: #60a5fa;
+  --info-surface: #172554;
+  --success: #34d399;
+  --success-surface: #022c22;
+  --warning: #fbbf24;
+  --warning-surface: #451a03;
+  --danger: #f87171;
+  --danger-surface: #450a0a;
+
+  /* Elevation */
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.4), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+  --shadow-card-hover: 0 14px 28px -8px rgb(0 0 0 / 0.55);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-inverse: var(--surface-inverse);
+  --color-inverse-foreground: var(--surface-inverse-foreground);
+  --color-inverse-muted: var(--surface-inverse-muted);
+
+  --color-info: var(--info);
+  --color-info-surface: var(--info-surface);
+  --color-success: var(--success);
+  --color-success-surface: var(--success-surface);
+  --color-warning: var(--warning);
+  --color-warning-surface: var(--warning-surface);
+  --color-danger: var(--danger);
+  --color-danger-surface: var(--danger-surface);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-card-hover: var(--shadow-card-hover);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
